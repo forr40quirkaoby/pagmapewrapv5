@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bottle approvals | PiratesEra Wrapped 2026</title>
+    <meta name="description" content="Owner page for approving notes in a bottle." />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="backdrop" aria-hidden="true"><div class="scrim"></div></div>
+    <main class="admin">
+      <h1 class="display admin-title">Bottle approvals</h1>
+
+      <form id="login" class="glass-card admin-login">
+        <label for="token">Admin password</label>
+        <input id="token" type="password" class="input input-lg" autocomplete="current-password" required />
+        <button type="submit" class="btn btn-primary btn-lg">Open</button>
+        <p id="login-error" class="error" role="alert" hidden></p>
+      </form>
+
+      <div id="panel" hidden>
+        <p class="muted small">Notes waiting for a yes or no. Approved ones appear on the crew cards when the bottles open.</p>
+        <h2 class="display admin-h2">Waiting</h2>
+        <ul id="pending" class="admin-list"></ul>
+        <p id="pending-empty" class="muted" hidden>No bottles waiting.</p>
+
+        <h2 class="display admin-h2">Approved</h2>
+        <ul id="approved" class="admin-list"></ul>
+        <p id="approved-empty" class="muted" hidden>Nothing approved yet.</p>
+
+        <h2 class="display admin-h2">Season 3 poll</h2>
+        <p id="tally" class="muted"></p>
+        <ul id="vote-texts" class="admin-list"></ul>
+
+        <button type="button" id="logout" class="link-button">Lock this page</button>
+      </div>
+      <a href="/" class="link-button admin-back">Back to the Wrapped</a>
+    </main>
+
+    <script type="module">
+      const KEY = "pe-wrapped:admin";
+      const $ = (id) => document.getElementById(id);
+      let token = sessionStorage.getItem(KEY) ?? "";
+
+      async function call(method, body) {
+        const res = await fetch("/api/admin/notes", {
+          method,
+          headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+          body: body ? JSON.stringify(body) : undefined,
+        });
+        if (!res.ok) throw Object.assign(new Error((await res.json().catch(() => ({}))).error ?? "Failed"), { status: res.status });
+        return res.json();
+      }
+
+      function row(note) {
+        const li = document.createElement("li");
+        li.className = "glass-card admin-note";
+        const meta = document.createElement("p");
+        meta.className = "muted xs";
+        meta.textContent = `To ${note.to}, from ${note.from}`;
+        const text = document.createElement("p");
+        text.className = "admin-text";
+        text.textContent = note.text;
+        const actions = document.createElement("div");
+        actions.className = "admin-actions";
+        const act = (label, action, cls) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = `btn btn-sm ${cls}`;
+          b.textContent = label;
+          b.onclick = async () => {
+            b.disabled = true;
+            try {
+              await call("POST", { id: note.id, action });
+              await load();
+            } catch (e) {
+              b.disabled = false;
+              alert(e.message);
+            }
+          };
+          actions.append(b);
+        };
+        if (note.status === "pending") act("Approve", "approve", "btn-primary");
+        act("Delete", "delete", "btn-danger");
+        li.append(meta, text, actions);
+        return li;
+      }
+
+      async function load() {
+        const { notes, votes } = await call("GET");
+        const fill = (listId, emptyId, items) => {
+          $(listId).replaceChildren(...items.map(row));
+          $(emptyId).hidden = items.length > 0;
+        };
+        fill("pending", "pending-empty", notes.filter((n) => n.status === "pending"));
+        fill("approved", "approved-empty", notes.filter((n) => n.status === "approved"));
+        const parts = Object.entries(votes.tally).map(([k, v]) => `${k}: ${v}`);
+        $("tally").textContent = parts.length ? parts.join("   ") : "No votes yet.";
+        $("vote-texts").replaceChildren(
+          ...votes.texts.map((v) => {
+            const li = document.createElement("li");
+            li.className = "glass-card admin-note";
+            li.textContent = `${v.choice}: ${v.text}`;
+            return li;
+          }),
+        );
+        $("login").hidden = true;
+        $("panel").hidden = false;
+      }
+
+      async function open() {
+        try {
+          await load();
+          sessionStorage.setItem(KEY, token);
+        } catch (e) {
+          sessionStorage.removeItem(KEY);
+          $("panel").hidden = true;
+          $("login").hidden = false;
+          const err = $("login-error");
+          err.textContent = e.status === 401 ? "Wrong password." : e.message;
+          err.hidden = false;
+        }
+      }
+
+      $("login").addEventListener("submit", (e) => {
+        e.preventDefault();
+        token = $("token").value;
+        open();
+      });
+      $("logout").addEventListener("click", () => {
+        sessionStorage.removeItem(KEY);
+        token = "";
+        location.reload();
+      });
+      if (token) open();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Seas &amp; Seasons: PiratesEra Wrapped 2026</title>
+    <meta name="description" content="Two seasons. 155 days at sea. The last log of 2026 for the PiratesEra crew: every pirate by name, both seasons, and a bottle or two." />
+    <meta name="author" content="PiratesEra" />
+    <meta property="og:title" content="Seas &amp; Seasons: PiratesEra Wrapped 2026" />
+    <meta property="og:description" content="Two seasons. 155 days at sea. The last log of 2026 for the PiratesEra crew: every pirate by name, both seasons, and a bottle or two." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="/og.png" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="module" src="/main.js"></script>
+  </head>
+  <body>
+    <div class="backdrop" aria-hidden="true">
+      <img
+        src="/images/winter-forest-1600.webp"
+        srcset="/images/winter-forest-900.webp 900w, /images/winter-forest-1600.webp 1600w"
+        sizes="(orientation: portrait) 180vh, 100vw"
+        alt="" width="1600" height="900" fetchpriority="high"
+      />
+      <div class="scrim"></div>
+    </div>
+
+    <main id="gate" class="gate">
+      <canvas class="snow" aria-hidden="true"></canvas>
+      <div class="glass-card gate-card">
+        <img src="/images/piratesera-logo.webp" alt="PiratesEra" width="88" height="88" class="gate-logo" />
+        <h1 class="display gate-title" data-copy="title"></h1>
+        <p class="muted gate-sub" data-copy="subtitle"></p>
+        <form id="gate-form" novalidate class="gate-form loading">
+          <p id="gate-known" class="display gate-known" hidden></p>
+          <div id="gate-field" class="gate-field">
+            <label for="gate-name" data-copy="nameLabel"></label>
+            <input id="gate-name" class="input input-lg" maxlength="24" autocomplete="nickname" />
+            <p id="gate-error" class="error" role="alert" hidden data-copy="nameRule"></p>
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg" data-copy="start"></button>
+          <button type="button" id="gate-reset" class="link-button" hidden data-copy="notYou"></button>
+        </form>
+      </div>
+    </main>
+
+    <div id="site" hidden>
+      <header class="cover">
+        <canvas class="snow" aria-hidden="true"></canvas>
+        <div class="cover-inner">
+          <p class="eyebrow" data-copy="title"></p>
+          <h1 class="display cover-title">
+            Two seasons.<br /><span class="accent-text">155 days</span> at sea.
+          </h1>
+          <p class="display italic muted cover-day">Day 1, 7 July 2026, 1:42 PM IST. The server opens.</p>
+          <p id="cover-greeting" class="cover-greeting"></p>
+        </div>
+        <a href="#voyage" class="cover-down" aria-label="Scroll to the voyage">
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </header>
+
+      <main>
+        <section id="voyage" class="section" aria-labelledby="voyage-title">
+          <p class="eyebrow">The voyage</p>
+          <h2 id="voyage-title" class="display section-title"></h2>
+          <div class="section-body">
+            <div class="voyage-wrap">
+              <img class="santa-hat" src="/images/santa-hat.webp" alt="" width="360" height="335" aria-hidden="true" />
+              <div class="snowcap" aria-hidden="true"><i></i><i></i><i></i></div>
+              <p class="eve-chip" aria-hidden="true"><span>2026</span><i></i><span>2027</span></p>
+              <div id="voyage-card" class="ruled-paper glass-card voyage-card">
+                <canvas class="snow" aria-hidden="true"></canvas>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="awards" class="section" aria-labelledby="awards-title">
+          <p class="eyebrow">Season 1</p>
+          <h2 id="awards-title" class="display section-title">Awards</h2>
+          <div class="section-body"><ul id="awards-list" class="grid grid-awards"></ul></div>
+        </section>
+
+        <section class="section farewell-wrap" aria-label="Season 2 farewell">
+          <div class="glass-card farewell">
+            <p class="eyebrow muted">Season 2, in the margin</p>
+            <div id="farewell-text" class="display italic muted farewell-text"></div>
+            <p class="muted small">Season 2 ended after the host's disk failed.</p>
+          </div>
+        </section>
+
+        <section id="crew" class="section" aria-labelledby="crew-title">
+          <p class="eyebrow">The crew</p>
+          <h2 id="crew-title" class="display section-title"></h2>
+          <div class="section-body">
+            <div class="search">
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              <input id="crew-search" type="search" class="input glass-tile" placeholder="Search by name" aria-label="Search the crew by name" />
+            </div>
+            <p id="crew-status" class="muted small" role="status"></p>
+            <ul id="crew-list" class="grid grid-crew"></ul>
+            <p id="crew-empty" class="muted" hidden>No pirate by that name. Check the spelling, or the plank.</p>
+          </div>
+        </section>
+
+        <section id="gallery" class="section" aria-labelledby="gallery-title">
+          <p class="eyebrow">From the deck</p>
+          <h2 id="gallery-title" class="display section-title">Gallery</h2>
+          <div class="section-body"><ul id="gallery-list" class="grid grid-gallery"></ul></div>
+        </section>
+
+        <section id="notes" class="section" aria-labelledby="notes-title">
+          <p class="eyebrow">Before the year ends</p>
+          <h2 id="notes-title" class="display section-title" data-copy="notesTitle"></h2>
+          <div class="section-body">
+            <p class="muted measure" data-copy="notesLine"></p>
+            <div class="glass-card measure notes-card">
+              <p id="countdown" class="display countdown" aria-live="off">&nbsp;</p>
+              <p id="countdown-local" class="muted small"></p>
+              <a href="#crew" class="btn btn-secondary">Pick a pirate from the crew</a>
+            </div>
+          </div>
+        </section>
+
+        <section id="next" class="section" aria-labelledby="next-title">
+          <p class="eyebrow">Next voyage</p>
+          <h2 id="next-title" class="display section-title"></h2>
+          <div class="section-body">
+            <div class="glass-card measure poll-card">
+              <p id="poll-thanks" class="display poll-thanks" role="status" hidden>Thanks. Your answer is in the logbook.</p>
+              <form id="poll-form" hidden>
+                <fieldset>
+                  <legend class="sr-only" id="poll-legend"></legend>
+                  <div id="poll-options" class="poll-options"></div>
+                </fieldset>
+                <label for="poll-text" class="poll-label"><span id="poll-free"></span> <span class="muted">(optional)</span></label>
+                <input id="poll-text" class="input input-lg" maxlength="200" />
+                <button type="submit" id="poll-submit" class="btn btn-primary btn-lg" disabled>Cast vote</button>
+                <p id="poll-error" class="error" role="alert" hidden></p>
+              </form>
+            </div>
+          </div>
+        </section>
+        <section id="surprise" class="section" aria-labelledby="surprise-title">
+          <p class="eyebrow">One more thing</p>
+          <h2 id="surprise-title" class="display section-title">A gift from the snowman</h2>
+          <div class="section-body">
+            <div class="glass-card surprise-card">
+              <svg class="snowman" viewBox="0 0 220 250" role="img" aria-label="A snowman in a pink hat and scarf, waving">
+                <path d="M4 246C30 222 78 216 110 216s80 6 106 30z" fill="#eef4fd"/><path d="M4 246C30 222 78 216 110 216" fill="none" stroke="#fff" stroke-width="2"/>
+                <g class="snowman-body">
+                  <ellipse cx="110" cy="188" rx="58" ry="50" fill="#f7f9fd"/>
+                  <path d="M150 222c-14 14-46 20-70 12 30 2 54-8 70-34 6 8 6 16 0 22z" fill="#d6e3f6"/>
+                  <ellipse cx="110" cy="122" rx="41" ry="37" fill="#f9fbfe"/>
+                  <path d="M140 146c-12 10-34 13-52 8 22 0 40-8 52-26 4 6 4 13 0 18z" fill="#d6e3f6"/>
+                  <g class="arm-left"><path d="M72 118 40 98" stroke="#2a1c14" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M26 76c8-5 17 0 19 9l3 15c1 6-10 9-13 3l-8-13c-3-5-5-11-1-14z" fill="#f4a9c8"/><path d="M40 82c5-3 10 2 8 7" fill="none" stroke="#e889b0" stroke-width="3" stroke-linecap="round"/></g>
+                  <g class="arm-right"><path d="M148 118 180 98" stroke="#2a1c14" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M194 76c-8-5-17 0-19 9l-3 15c-1 6 10 9 13 3l8-13c3-5 5-11 1-14z" fill="#f4a9c8"/><path d="M180 82c-5-3-10 2-8 7" fill="none" stroke="#e889b0" stroke-width="3" stroke-linecap="round"/></g>
+                  <circle cx="110" cy="116" r="4.500" fill="#14141c"/><circle cx="110" cy="136" r="4.500" fill="#14141c"/>
+                  <circle cx="110" cy="70" r="31" fill="#fbfcff"/>
+                  <path d="M79 66c-3-34 65-34 62 0-12-10-50-10-62 0z" fill="#f4a9c8"/>
+                  <path d="M79 66c12-10 50-10 62 0l-1 6c-13-9-47-9-60 0z" fill="#e889b0"/>
+                  <circle cx="110" cy="36" r="11" fill="#fff"/><circle cx="106" cy="33" r="3.500" fill="#e6effa"/>
+                  <ellipse cx="98" cy="74" rx="4" ry="4.500" fill="#14141c"/><ellipse cx="122" cy="74" rx="4" ry="4.500" fill="#14141c"/>
+                  <path d="M108 78l22 6-21 4z" fill="#f47b3c"/>
+                  <g fill="#14141c"><circle cx="96" cy="88" r="1.800"/><circle cx="102" cy="91.500" r="1.800"/><circle cx="109" cy="93" r="1.800"/><circle cx="116" cy="91.500" r="1.800"/><circle cx="122" cy="88" r="1.800"/></g>
+                  <rect x="74" y="94" width="72" height="17" rx="8.500" fill="#f4a9c8"/>
+                  <path d="M124 104h17v36c0 5-17 5-17 0z" fill="#f4a9c8"/>
+                  <path d="M124 111h17" stroke="#e889b0" stroke-width="3"/>
+                  <path d="M128 141v-6m5 7v-6m5 5v-6" stroke="#e889b0" stroke-width="2" stroke-linecap="round"/>
+                </g>
+              </svg>
+              <div class="surprise-copy">
+                <p class="display surprise-line">He kept thirty cards under his hat all winter.</p>
+                <p class="muted">Each pirate gets one. Some are common, a few are legendary, and yours can be shared.</p>
+                <button type="button" id="egg-open" class="btn btn-primary btn-lg gift-btn">
+                  <span class="gift-icon" id="egg-open-icon"></span>
+                  <span id="egg-open-label">Open your surprise</span>
+                </button>
+              </div>
+              <div class="collection">
+                <p id="egg-progress" class="muted small" role="status"></p>
+                <ul id="egg-collection" class="collection-grid" aria-hidden="true"></ul>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <div class="footer-inner">
+          <img src="/images/piratesera-logo.webp" alt="" width="40" height="40" loading="lazy" />
+          <p class="display" data-copy="title"></p>
+          <p class="eyebrow muted">Last log of 2026</p>
+        </div>
+      </footer>
+    </div>
+
+    <canvas id="fireworks" class="fireworks" aria-hidden="true" hidden></canvas>
+
+    <dialog id="note-dialog" class="dialog" aria-labelledby="note-title">
+      <button type="button" class="dialog-close" data-close aria-label="Close">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <h2 id="note-title" class="display dialog-title"></h2>
+      <p id="note-line" class="muted small"></p>
+      <p id="note-saved" class="display" role="status" hidden></p>
+      <form id="note-form" novalidate>
+        <label for="note-from" id="note-from-label"></label>
+        <input id="note-from" class="input input-lg" maxlength="24" required />
+        <label for="note-text" id="note-text-label"></label>
+        <textarea id="note-text" class="input" rows="4" maxlength="200" required></textarea>
+        <p class="counter small muted"><span id="note-count">0</span>/200</p>
+        <div class="trap" aria-hidden="true"><label>Website <input id="note-trap" tabindex="-1" autocomplete="off" /></label></div>
+        <p id="note-error" class="error" role="alert" hidden></p>
+        <button type="submit" id="note-send" class="btn btn-primary btn-lg"></button>
+      </form>
+      <button type="button" class="btn btn-primary btn-lg" id="note-done" data-close hidden>Done</button>
+    </dialog>
+
+    <dialog id="egg-dialog" class="dialog egg-dialog" aria-labelledby="egg-title">
+      <button type="button" class="dialog-close" data-close aria-label="Close">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <article id="egg-card" class="egg-card">
+        <p id="egg-number" class="egg-number"></p>
+        <div id="egg-icon" class="slot slot-xl"></div>
+        <p id="egg-rarity" class="egg-rarity"></p>
+        <h2 id="egg-title" class="display egg-title"></h2>
+        <p id="egg-text" class="egg-text"></p>
+      </article>
+      <div class="egg-actions">
+        <button type="button" id="egg-share" class="btn btn-primary">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.600 13.500 6.800 4M15.400 6.500l-6.800 4"/></g></svg>
+          Share
+        </button>
+        <button type="button" id="egg-save" class="btn btn-secondary">Save picture</button>
+      </div>
+      <p id="egg-status" class="muted small egg-status" role="status"></p>
+    </dialog>
+
+    <dialog id="viewer" class="viewer night" aria-label="Gallery">
+      <img id="viewer-img" alt="" width="1600" height="900" />
+      <div class="viewer-nav">
+        <button type="button" id="viewer-prev" class="round" aria-label="Previous picture">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="m15 6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <p id="viewer-count" class="muted small"></p>
+        <button type="button" id="viewer-next" class="round" aria-label="Next picture">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+      <button type="button" class="round viewer-close" data-close aria-label="Close gallery">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </dialog>
+
+    <template id="crew-card">
+      <li class="glass-tile crew-card">
+        <span class="stayed-badge" hidden>
+          <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><path d="M12 8v13M7 12h10M4 15c.5 4 4 6 8 6s7.5-2 8-6"/></g></svg>
+          Stayed to the end
+        </span>
+        <p class="display accent-text found-line" hidden></p>
+        <div class="crew-head">
+          <img class="avatar-tile avatar" alt="" width="56" height="56" loading="lazy" decoding="async" />
+          <div>
+            <h3 class="crew-name"></h3>
+            <p class="muted xs">Joined <time></time></p>
+          </div>
+        </div>
+        <p class="crew-line"></p>
+        <ul class="bottles" hidden></ul>
+        <div class="crew-foot">
+          <p class="muted xs bottle-count"></p>
+          <button type="button" class="btn btn-ghost">Leave a note</button>
+        </div>
+      </li>
+    </template>
+  </body>
+</html>
